@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Courses</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+text-align:center;
+}
+
+header{
+background:#2c3e50;
+color:white;
+padding:20px;
+}
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+padding:10px;
+font-size:18px;
+}
+
+button{
+padding:10px 20px;
+background:#3498db;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#2980b9;
+}
+
+.course{
+margin:10px;
+}
+
+.registered{
+margin-top:40px;
+background:white;
+padding:20px;
+width:300px;
+margin-left:auto;
+margin-right:auto;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+</style>
+
+<script>
+
+let registeredCourses = [];
+
+function registerCourse(){
+
+let selected = document.querySelector('input[name="course"]:checked');
+
+if(!selected){
+alert("Please select a course");
+return;
+}
+
+let courseName = selected.value;
+
+if(!registeredCourses.includes(courseName)){
+registeredCourses.push(courseName);
+}
+
+displayCourses();
+
+}
+
+function displayCourses(){
+
+let list = document.getElementById("registeredList");
+
+list.innerHTML="";
+
+registeredCourses.forEach(function(course){
+
+let li = document.createElement("li");
+li.textContent = course;
+
+list.appendChild(li);
+
+});
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>Course Registration</h1>
+</header>
+
+<div class="course">
+
+<label><input type="radio" name="course" value="Python Programming"> Python Programming</label><br>
+
+<label><input type="radio" name="course" value="Web Development"> Web Development</label><br>
+
+<label><input type="radio" name="course" value="Artificial Intelligence"> Artificial Intelligence</label><br>
+
+<label><input type="radio" name="course" value="Data Science"> Data Science</label><br>
+
+<label><input type="radio" name="course" value="Java Programming"> Java Programming</label>
+
+</div>
+
+<br>
+
+<button onclick="registerCourse()">Register</button>
+
+<div class="registered">
+
+<h3>Registered Courses</h3>
+
+<ul id="registeredList"></ul>
+
+</div>
+
+</body>
+</html>

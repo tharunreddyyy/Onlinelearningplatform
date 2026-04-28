@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Study Assistant</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6fb;
+text-align:center;
+}
+
+header{
+background:#2c3e50;
+color:white;
+padding:20px;
+}
+
+#chatbox{
+width:60%;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+height:400px;
+overflow-y:auto;
+}
+
+input{
+width:60%;
+padding:10px;
+margin-top:15px;
+}
+
+button{
+padding:10px 15px;
+background:#3498db;
+color:white;
+border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Online AI Study Assistant</h1>
+</header>
+
+<div id="chatbox"></div>
+
+<input type="text" id="question" placeholder="Ask your question">
+<button onclick="askAI()">Ask AI</button>
+
+<script>
+
+function askAI(){
+
+let q = document.getElementById("question").value;
+let chat = document.getElementById("chatbox");
+
+chat.innerHTML += "<p><b>You:</b> "+q+"</p>";
+
+let answer="";
+
+if(q.toLowerCase().includes("python"))
+answer="Python is a popular programming language used for AI, data science and automation.";
+
+else if(q.toLowerCase().includes("ai"))
+answer="Artificial Intelligence allows machines to learn and make decisions like humans.";
+
+else if(q.toLowerCase().includes("web"))
+answer="Web development includes HTML, CSS and JavaScript to build websites.";
+
+else
+answer="I am your EduNova AI assistant. Ask about programming, AI, or courses.";
+
+chat.innerHTML += "<p><b>AI:</b> "+answer+"</p>";
+
+document.getElementById("question").value="";
+
+}
+
+</script>
+
+</body>
+</html>
